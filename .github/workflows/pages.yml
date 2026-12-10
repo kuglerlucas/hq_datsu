@@ -62,7 +62,7 @@ jobs:
           gh release download hq-torneio-v1 --repo "$GITHUB_REPOSITORY" --dir "$media_root/v1"
           gh release download hq-torneio-v2 --repo "$GITHUB_REPOSITORY" --dir "$media_root/v2"
           gh release download hq-torneio-v2-5 --repo "$GITHUB_REPOSITORY" --dir "$media_root/v2-5"
-                    gh release download hq-volaris --repo "$GITHUB_REPOSITORY" --dir "$media_root/volaris"
+          gh release download hq-volaris --repo "$GITHUB_REPOSITORY" --dir "$media_root/volaris"
 
           volume1="public/content/comics/torneio-infernal-aurora-vs-drekalia-1"
           mkdir -p "$volume1/audio"
