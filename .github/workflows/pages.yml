@@ -95,7 +95,7 @@ jobs:
           volaris="public/content/comics/hq-volaris"
           mkdir -p "$volaris/audio"
           cp "$media_root/volaris/hq-volaris.pdf" "$volaris/comic.pdf"
-          for track in suspense-1 intervencao they-dont-care-about-us tensao melhor-parte-de-libaria; do
+          for track in suspense-1 intervencao fight-back they-dont-care-about-us tensao melhor-parte-de-libaria; do
             cp "$media_root/volaris/$track.mp3" "$volaris/audio/$track.mp3"
           done
       - name: Run tests
