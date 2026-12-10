@@ -148,6 +148,35 @@
       "cues": [
         { "page": 1, "trackId": "drekai-runa", "action": "start", "fadeMs": 2000 }
       ]
+    },
+    {
+      "id": "hq-volaris",
+      "title": "Volaris",
+      "subtitle": "",
+      "description": "HQ de 87 páginas do RPG Datsu.",
+      "author": "Datsu",
+      "pageCount": 87,
+      "pdf": "content/comics/hq-volaris/comic.pdf",
+      "cover": "content/comics/hq-volaris/cover.jpg",
+      "tracks": [
+        { "id": "suspense-1", "title": "Suspense 1", "src": "content/comics/hq-volaris/audio/suspense-1.mp3", "loop": true },
+        { "id": "intervencao", "title": "Intervenção", "src": "content/comics/hq-volaris/audio/intervencao.mp3", "loop": true },
+        { "id": "they-dont-care-about-us", "title": "They Dont Care About Us", "src": "content/comics/hq-volaris/audio/they-dont-care-about-us.mp3", "loop": true },
+        { "id": "tensao", "title": "Tensão", "src": "content/comics/hq-volaris/audio/tensao.mp3", "loop": true },
+        { "id": "melhor-parte-de-libaria", "title": "A Melhor Parte de Libária", "src": "content/comics/hq-volaris/audio/melhor-parte-de-libaria.mp3", "loop": true }
+      ],
+      "cues": [
+        { "page": 2, "trackId": "suspense-1", "action": "start", "fadeMs": 2000 },
+        { "page": 12, "trackId": "suspense-1", "action": "stop", "fadeMs": 2000 },
+        { "page": 12, "trackId": "intervencao", "action": "start", "fadeMs": 2000 },
+        { "page": 32, "trackId": "intervencao", "action": "stop", "fadeMs": 2000 },
+        { "page": 51, "trackId": "they-dont-care-about-us", "action": "start", "fadeMs": 2000 },
+        { "page": 67, "trackId": "they-dont-care-about-us", "action": "stop", "fadeMs": 2000 },
+        { "page": 67, "trackId": "tensao", "action": "start", "fadeMs": 2000 },
+        { "page": 79, "trackId": "tensao", "action": "stop", "fadeMs": 2000 },
+        { "page": 79, "trackId": "melhor-parte-de-libaria", "action": "start", "fadeMs": 2000 },
+        { "page": 86, "trackId": "melhor-parte-de-libaria", "action": "stop", "fadeMs": 2000 }
+      ]
     }
   ]
 }

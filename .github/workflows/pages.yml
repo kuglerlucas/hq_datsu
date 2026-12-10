@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   check-comic-release:
-    if: github.event_name != 'release' || github.event.release.tag_name == 'hq-torneio-v1' || github.event.release.tag_name == 'hq-torneio-v2' || github.event.release.tag_name == 'hq-torneio-v2-5'
+    if: github.event_name != 'release' || github.event.release.tag_name == 'hq-torneio-v1' || github.event.release.tag_name == 'hq-torneio-v2' || github.event.release.tag_name == 'hq-torneio-v2-5' || github.event.release.tag_name == 'hq-volaris'
     runs-on: ubuntu-latest
     outputs:
       available: ${{ steps.release.outputs.available }}
@@ -30,7 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for tag in hq-torneio-v1 hq-torneio-v2 hq-torneio-v2-5; do
+          for tag in hq-torneio-v1 hq-torneio-v2 hq-torneio-v2-5 hq-volaris; do
             if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               echo "available=false" >> "$GITHUB_OUTPUT"
               echo "::notice title=Release ausente::A publicação aguarda a release $tag."
@@ -58,10 +58,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           media_root="$RUNNER_TEMP/datsu-comic-media"
-          mkdir -p "$media_root/v1" "$media_root/v2" "$media_root/v2-5"
+          mkdir -p "$media_root/v1" "$media_root/v2" "$media_root/v2-5" "$media_root/volaris"
           gh release download hq-torneio-v1 --repo "$GITHUB_REPOSITORY" --dir "$media_root/v1"
           gh release download hq-torneio-v2 --repo "$GITHUB_REPOSITORY" --dir "$media_root/v2"
           gh release download hq-torneio-v2-5 --repo "$GITHUB_REPOSITORY" --dir "$media_root/v2-5"
+                    gh release download hq-volaris --repo "$GITHUB_REPOSITORY" --dir "$media_root/volaris"
 
           volume1="public/content/comics/torneio-infernal-aurora-vs-drekalia-1"
           mkdir -p "$volume1/audio"
@@ -90,6 +91,13 @@ jobs:
           mkdir -p "$volume25/audio"
           cp "$media_root/v2-5/hq-2-5.pdf" "$volume25/comic.pdf"
           cp "$media_root/v2-5/drekai-runa.mp3" "$volume25/audio/drekai-runa.mp3"
+
+          volaris="public/content/comics/hq-volaris"
+          mkdir -p "$volaris/audio"
+          cp "$media_root/volaris/hq-volaris.pdf" "$volaris/comic.pdf"
+          for track in suspense-1 intervencao they-dont-care-about-us tensao melhor-parte-de-libaria; do
+            cp "$media_root/volaris/$track.mp3" "$volaris/audio/$track.mp3"
+          done
       - name: Run tests
         run: npm test
       - name: Run lint
